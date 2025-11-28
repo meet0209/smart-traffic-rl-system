@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚦 Advanced AI Traffic Control - Multi-Difficulty Demo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .status-indicator {
+            text-align: center;
+            font-size: 1.5em;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .difficulty-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .difficulty-btn {
+            padding: 15px 25px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            min-width: 150px;
+        }
+        
+        .difficulty-easy { background: #4CAF50; color: white; }
+        .difficulty-medium { background: #FF9800; color: white; }
+        .difficulty-hard { background: #F44336; color: white; }
+        .difficulty-extreme { background: #9C27B0; color: white; }
+        
+        .difficulty-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+        .difficulty-btn.active { border: 3px solid #FFD700; box-shadow: 0 0 20px rgba(255,215,0,0.5); }
+        
+        .intersection {
+            display: grid;
+            grid-template-columns: 1fr 320px 1fr;
+            grid-template-rows: 1fr 320px 1fr;
+            gap: 25px;
+            margin: 40px auto;
+            max-width: 900px;
+        }
+        
+        .road {
+            background: linear-gradient(45deg, #444, #555);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .road-north { grid-column: 2; grid-row: 1; flex-direction: column; }
+        .road-south { grid-column: 2; grid-row: 3; flex-direction: column; }
+        .road-east { grid-column: 3; grid-row: 2; flex-direction: row; }
+        .road-west { grid-column: 1; grid-row: 2; flex-direction: row; }
+        
+        .center {
+            grid-column: 2;
+            grid-row: 2;
+            background: linear-gradient(45deg, #333, #444);
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #FFD700;
+            box-shadow: 0 0 30px rgba(255,215,0,0.3);
+        }
+        
+        .ai-brain {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); filter: brightness(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .traffic-light {
+            font-size: 1.3em;
+            margin: 5px 0;
+            text-align: center;
+        }
+        
+        .green { color: #4CAF50; text-shadow: 0 0 15px #4CAF50; }
+        .red { color: #F44336; text-shadow: 0 0 15px #F44336; }
+        
+        .lane {
+            margin: 8px;
+            padding: 12px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 8px;
+            text-align: center;
+            min-width: 90px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .lane-heavy { background: rgba(255,0,0,0.2); border-color: rgba(255,0,0,0.5); }
+        .lane-medium { background: rgba(255,165,0,0.2); border-color: rgba(255,165,0,0.5); }
+        .lane-light { background: rgba(0,255,0,0.2); border-color: rgba(0,255,0,0.5); }
+        
+        .controls {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 12px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .stat-value {
+            font-size: 2.2em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .performance-excellent { color: #4CAF50; }
+        .performance-good { color: #8BC34A; }
+        .performance-fair { color: #FF9800; }
+        .performance-poor { color: #F44336; }
+        .performance-critical { color: #9C27B0; }
+        
+        .demo-log {
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 20px 0;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        
+        .log-entry {
+            margin: 3px 0;
+            padding: 3px 0;
+        }
+        
+        .log-ai { color: #00ff88; }
+        .log-traffic { color: #88ccff; }
+        .log-system { color: #ffaa00; }
+        .log-success { color: #4CAF50; }
+        .log-warning { color: #FF9800; }
+        .log-error { color: #F44336; }
+        
+        .difficulty-info {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #FFD700;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🚚 Indian 4-Way AI Traffic Control System</h1>
+        <p class="subtitle">Smart Indian Traffic Management - Individual Direction Control (15-120 seconds)</p>
+        
+        <div class="status-indicator" id="status">
+            🔄 Select Difficulty Level to Begin...
+        </div>
+        
+        <div class="difficulty-selector">
+            <button class="difficulty-btn difficulty-easy" onclick="selectDifficulty('easy')">
+                🟢 EASY<br><small>Light Traffic</small>
+            </button>
+            <button class="difficulty-btn difficulty-medium" onclick="selectDifficulty('medium')">
+                🟡 MEDIUM<br><small>Moderate Traffic</small>
+            </button>
+            <button class="difficulty-btn difficulty-hard" onclick="selectDifficulty('hard')">
+                🔴 HARD<br><small>Heavy Traffic</small>
+            </button>
+        </div>
+        
+        <div class="difficulty-info" id="difficulty-info">
+            <h3>🎯 Select a difficulty level to see traffic parameters</h3>
+            <p>Each difficulty level simulates different traffic conditions that challenge the AI differently.</p>
+        </div>
+        
+        <div class="intersection">
+            <div class="road road-north">
+                <h3>🔼 NORTH</h3>
+                <div class="lane" id="north-lanes">
+                    <div>N1: <span id="n1-count">0</span> 🚗</div>
+                    <div>N2: <span id="n2-count">0</span> 🚌</div>
+                    <div>N3: <span id="n3-count">0</span> 🚛</div>
+                </div>
+            </div>
+            
+            <div class="road road-west">
+                <h3>◀️ WEST</h3>
+                <div class="lane" id="west-lanes">
+                    <div>W1: <span id="w1-count">0</span> 🚗</div>
+                    <div>W2: <span id="w2-count">0</span> 🚌</div>
+                    <div>W3: <span id="w3-count">0</span> 🚛</div>
+                </div>
+            </div>
+            
+            <div class="center">
+                <div class="ai-brain">🤖</div>
+                <div><strong>AI BRAIN</strong></div>
+                <div class="traffic-light" id="current-light">
+                    <div id="north-light" class="green">🟢 NORTH</div>
+                    <div id="east-light" class="red">🔴 EAST</div>
+                    <div id="south-light" class="red">🔴 SOUTH</div>
+                    <div id="west-light" class="red">🔴 WEST</div>
+                    <div id="timing-info" style="font-size: 0.9em; margin-top: 5px;">⏱️ Ready</div>
+                </div>
+            </div>
+            
+            <div class="road road-east">
+                <h3>▶️ EAST</h3>
+                <div class="lane" id="east-lanes">
+                    <div>E1: <span id="e1-count">0</span> 🚗</div>
+                    <div>E2: <span id="e2-count">0</span> 🚌</div>
+                    <div>E3: <span id="e3-count">0</span> 🚛</div>
+                </div>
+            </div>
+            
+            <div class="road road-south">
+                <h3>🔽 SOUTH</h3>
+                <div class="lane" id="south-lanes">
+                    <div>S1: <span id="s1-count">0</span> 🚗</div>
+                    <div>S2: <span id="s2-count">0</span> 🚌</div>
+                    <div>S3: <span id="s3-count">0</span> 🚛</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn" id="startBtn" onclick="startDemo()">🚀 Start AI Demo</button>
+            <button class="btn" id="pauseBtn" onclick="pauseDemo()">⏸️ Pause</button>
+            <button class="btn" id="resetBtn" onclick="resetDemo()">🔄 Reset</button>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>⏱️ AI Decisions</h3>
+                <div class="stat-value" id="step-count">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>🚗 Total Queue</h3>
+                <div class="stat-value" id="total-queue">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>💰 AI Score</h3>
+                <div class="stat-value" id="ai-score">0.0</div>
+            </div>
+            <div class="stat-card">
+                <h3>📊 Max Queue</h3>
+                <div class="stat-value" id="max-queue">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>🎯 Performance</h3>
+                <div class="stat-value" id="performance">Ready</div>
+            </div>
+            <div class="stat-card">
+                <h3>⏰ Phase Duration</h3>
+                <div class="stat-value" id="phase-duration">0s</div>
+            </div>
+        </div>
+        
+        <div class="demo-log" id="log"></div>
+    </div>
+    
+    <script>
+        // Global state
+        let demoRunning = false;
+        let stepCount = 0;
+        let totalScore = 0;
+        let maxQueue = 0;
+        let currentPhase = 0; // 0 = N-S Green, 1 = E-W Green
+        let phaseTimer = 0;
+        let phaseDuration = 30;
+        let trafficQueues = [0,0,0,0,0,0,0,0,0,0,0,0];
+        let demoInterval = null;
+        let selectedDifficulty = null;
+        
+        // Difficulty configurations
+        const difficultyConfigs = {
+            easy: {
+                name: "Easy Mode",
+                description: "Light traffic with predictable patterns",
+                arrivalRates: [0.1, 0.1, 0.2, 0.2, 0.2, 0.1, 0.2, 0.2, 0.1, 0.1, 0.2, 0.2],
+                serviceRates: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+                maxQueue: 15,
+                minDuration: 15,
+                maxDuration: 60,
+                color: "#4CAF50"
+            },
+            medium: {
+                name: "Medium Challenge",
+                description: "Moderate traffic with occasional surges",
+                arrivalRates: [0.3, 0.2, 0.4, 0.5, 0.4, 0.3, 0.4, 0.5, 0.3, 0.3, 0.4, 0.4],
+                serviceRates: [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
+                maxQueue: 25,
+                minDuration: 20,
+                maxDuration: 90,
+                color: "#FF9800"
+            },
+            hard: {
+                name: "Hard Mode",
+                description: "Heavy traffic with complex patterns",
+                arrivalRates: [0.6, 0.4, 0.7, 0.8, 0.7, 0.5, 0.7, 0.8, 0.6, 0.5, 0.6, 0.7],
+                serviceRates: [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+                maxQueue: 40,
+                minDuration: 30,
+                maxDuration: 120,
+                color: "#F44336"
+            },
+        };
+        
+        let currentConfig = null;
+        
+        function selectDifficulty(difficulty) {
+            selectedDifficulty = difficulty;
+            currentConfig = difficultyConfigs[difficulty];
+            
+            // Update UI
+            document.querySelectorAll('.difficulty-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.difficulty-${difficulty}`).classList.add('active');
+            
+            // Update info panel
+            const infoPanel = document.getElementById('difficulty-info');
+            infoPanel.innerHTML = `
+                <h3 style="color: ${currentConfig.color};">🎯 ${currentConfig.name}</h3>
+                <p><strong>Challenge:</strong> ${currentConfig.description}</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 15px 0;">
+                    <div><strong>🚗 Max Queue:</strong> ${currentConfig.maxQueue} vehicles</div>
+                    <div><strong>⏰ Phase Range:</strong> ${currentConfig.minDuration}-${currentConfig.maxDuration} seconds</div>
+                    <div><strong>📊 Traffic Rate:</strong> ${difficulty === 'easy' ? 'Low' : difficulty === 'medium' ? 'Moderate' : 'Heavy'}</div>
+                    <div><strong>🎯 AI Challenge:</strong> ${difficulty === 'easy' ? 'Basic' : difficulty === 'medium' ? 'Intermediate' : 'Advanced'}</div>
+                </div>
+            `;
+            
+            updateStatus(`✅ ${currentConfig.name} Selected - Ready to Start!`, 'success');
+            logMessage(`🎯 Selected ${currentConfig.name}: ${currentConfig.description}`, 'system');
+            
+            // Enable start button
+            document.getElementById('startBtn').disabled = false;
+            
+            // Reset traffic queues with initial traffic for selected difficulty
+            resetTrafficForDifficulty();
+        }
+        
+        function resetTrafficForDifficulty() {
+            if (!currentConfig) return;
+            
+            // Set initial traffic based on difficulty
+            const baseTraffic = {
+                easy: [2,1,3,3,2,1,2,3,2,1,2,2],
+                medium: [5,3,7,8,6,4,6,8,5,4,5,6],
+                hard: [12,8,15,18,15,10,14,17,12,10,12,14],
+            };
+            
+            trafficQueues = [...baseTraffic[selectedDifficulty]];
+            updateDisplay();
+            
+            const totalInitial = trafficQueues.reduce((a,b) => a+b, 0);
+            logMessage(`🚦 Initial traffic loaded: ${totalInitial} vehicles`, 'traffic');
+        }
+        
+        function logMessage(message, type = 'info') {
+            try {
+                const log = document.getElementById('log');
+                const div = document.createElement('div');
+                div.className = `log-entry log-${type}`;
+                div.innerHTML = `[${new Date().toLocaleTimeString()}] ${message}`;
+                log.appendChild(div);
+                log.scrollTop = log.scrollHeight;
+            } catch (e) {
+                console.error('Error logging message:', e);
+            }
+        }
+        
+        function updateStatus(message, type = 'info') {
+            try {
+                const status = document.getElementById('status');
+                status.innerHTML = message;
+                
+                const colors = {
+                    error: 'rgba(255,0,0,0.3)',
+                    success: 'rgba(0,255,0,0.3)',
+                    warning: 'rgba(255,165,0,0.3)',
+                    info: 'rgba(255,255,255,0.1)'
+                };
+                status.style.background = colors[type] || colors.info;
+            } catch (e) {
+                console.error('Error updating status:', e);
+            }
+        }
+        
+        function startDemo() {
+            if (!selectedDifficulty) {
+                updateStatus('⚠️ Please select a difficulty level first!', 'warning');
+                logMessage('⚠️ No difficulty selected', 'warning');
+                return;
+            }
+            
+            try {
+                if (demoRunning) {
+                    logMessage('⚠️ Demo is already running!', 'warning');
+                    return;
+                }
+                
+                demoRunning = true;
+                stepCount = 0;
+                totalScore = 0;
+                maxQueue = Math.max(...trafficQueues);
+                phaseTimer = 0;
+                
+                updateStatus(`🚀 ${currentConfig.name} Demo Running!`, 'success');
+                logMessage(`🚀 Starting ${currentConfig.name} traffic simulation...`, 'system');
+                logMessage('🤖 AI analyzing complex traffic patterns...', 'ai');
+                
+                // Update button states
+                document.getElementById('startBtn').disabled = true;
+                document.getElementById('pauseBtn').disabled = false;
+                
+                // Disable difficulty selection during demo
+                document.querySelectorAll('.difficulty-btn').forEach(btn => btn.disabled = true);
+                
+                // Start continuous demo
+                demoInterval = setInterval(runDemoStep, 1000);
+                
+            } catch (error) {
+                logMessage(`❌ Error starting demo: ${error.message}`, 'error');
+                updateStatus('❌ Error Starting Demo', 'error');
+                console.error('Start demo error:', error);
+            }
+        }
+        
+        function pauseDemo() {
+            try {
+                demoRunning = false;
+                
+                if (demoInterval) {
+                    clearInterval(demoInterval);
+                    demoInterval = null;
+                }
+                
+                updateStatus('⏸️ Demo Paused');
+                logMessage('⏸️ Demo paused - AI system on standby', 'system');
+                
+                // Update button states
+                document.getElementById('startBtn').disabled = false;
+                document.getElementById('pauseBtn').disabled = true;
+                
+                // Re-enable difficulty selection
+                document.querySelectorAll('.difficulty-btn').forEach(btn => btn.disabled = false);
+                
+            } catch (error) {
+                logMessage(`❌ Error pausing demo: ${error.message}`, 'error');
+                console.error('Pause demo error:', error);
+            }
+        }
+        
+        function resetDemo() {
+            try {
+                demoRunning = false;
+                
+                if (demoInterval) {
+                    clearInterval(demoInterval);
+                    demoInterval = null;
+                }
+                
+                stepCount = 0;
+                totalScore = 0;
+                maxQueue = 0;
+                phaseTimer = 0;
+                currentPhase = 0;
+                
+                if (selectedDifficulty) {
+                    resetTrafficForDifficulty();
+                    updateStatus(`🔄 ${currentConfig.name} Reset - Ready to Restart!`);
+                } else {
+                    trafficQueues = [0,0,0,0,0,0,0,0,0,0,0,0];
+                    updateStatus('🔄 Demo Reset - Select Difficulty Level');
+                }
+                
+                logMessage('🔄 Demo reset - All systems ready', 'system');
+                
+                // Update button states
+                document.getElementById('startBtn').disabled = !selectedDifficulty;
+                document.getElementById('pauseBtn').disabled = true;
+                
+                // Re-enable difficulty selection
+                document.querySelectorAll('.difficulty-btn').forEach(btn => btn.disabled = false);
+                
+                // Update display
+                updateDisplay();
+                
+            } catch (error) {
+                logMessage(`❌ Error resetting demo: ${error.message}`, 'error');
+                console.error('Reset demo error:', error);
+            }
+        }
+        
+        function runDemoStep() {
+            try {
+                if (!demoRunning || !currentConfig) return;
+                
+                // Update traffic flow
+                updateTrafficFlow();
+                phaseTimer++;
+                
+                // Track maximum queue
+                const currentMaxQueue = Math.max(...trafficQueues);
+                if (currentMaxQueue > maxQueue) {
+                    maxQueue = currentMaxQueue;
+                }
+                
+                // AI decision making when phase duration is reached
+                if (phaseTimer >= phaseDuration) {
+                    makeAIDecision();
+                    phaseTimer = 0;
+                    stepCount++;
+                }
+                
+                // Update display
+                updateTrafficDisplay();
+                updateStats();
+                
+                // Auto-stop after 100 steps
+                const maxSteps = 100;
+                if (stepCount >= maxSteps) {
+                    logMessage(`✅ Demo completed (${maxSteps} decisions reached)`, 'success');
+                    pauseDemo();
+                }
+                
+            } catch (error) {
+                logMessage(`❌ Error in demo step: ${error.message}`, 'error');
+                console.error('Demo step error:', error);
+                pauseDemo();
+            }
+        }
+        
+        function updateTrafficFlow() {
+            if (!currentConfig) return;
+            
+            // Add arriving vehicles based on difficulty rates
+            for (let i = 0; i < 12; i++) {
+                if (Math.random() < currentConfig.arrivalRates[i] / 10) {
+                    trafficQueues[i] = Math.min(trafficQueues[i] + 1, currentConfig.maxQueue);
+                }
+            }
+            
+            // Remove vehicles if light is green for their direction
+            const serviceRate = currentConfig.serviceRates[0] / 3; // Adjusted for demo speed
+            
+            if (currentPhase === 0) { // N-S Green
+                for (let i of [0,1,2,6,7,8]) {
+                    if (trafficQueues[i] > 0 && Math.random() < serviceRate) {
+                        trafficQueues[i] = Math.max(trafficQueues[i] - 1, 0);
+                    }
+                }
+            } else { // E-W Green
+                for (let i of [3,4,5,9,10,11]) {
+                    if (trafficQueues[i] > 0 && Math.random() < serviceRate) {
+                        trafficQueues[i] = Math.max(trafficQueues[i] - 1, 0);
+                    }
+                }
+            }
+        }
+        
+        function makeAIDecision() {
+            // Calculate traffic density for each direction (Indian 4-way system)
+            const northTraffic = trafficQueues[0] + trafficQueues[1] + trafficQueues[2];
+            const eastTraffic = trafficQueues[3] + trafficQueues[4] + trafficQueues[5];
+            const southTraffic = trafficQueues[6] + trafficQueues[7] + trafficQueues[8];
+            const westTraffic = trafficQueues[9] + trafficQueues[10] + trafficQueues[11];
+            
+            // AI Decision: Switch to direction with most traffic (Indian style)
+            const traffics = [northTraffic, eastTraffic, southTraffic, westTraffic];
+            const maxTrafficIndex = traffics.indexOf(Math.max(...traffics));
+            const newPhase = maxTrafficIndex;
+            
+            // Dynamic phase duration based on traffic density and difficulty
+            const maxTraffic = Math.max(...traffics);
+            const trafficRatio = maxTraffic / (currentConfig.maxQueue * 3); // 3 lanes per direction
+            
+            // Calculate optimal duration: more traffic = longer green time
+            phaseDuration = Math.max(
+                currentConfig.minDuration, 
+                Math.min(currentConfig.maxDuration, 
+                    currentConfig.minDuration + (trafficRatio * (currentConfig.maxDuration - currentConfig.minDuration))
+                )
+            );
+            
+            phaseDuration = Math.round(phaseDuration);
+            
+            // Log AI decision
+            if (newPhase !== currentPhase) {
+                currentPhase = newPhase;
+                const directions = ['NORTH', 'EAST', 'SOUTH', 'WEST'];
+                const action = directions[currentPhase] + ' GREEN';
+                logMessage(`🧠 AI Decision ${stepCount + 1}: Switch to ${action}`, 'ai');
+                logMessage(`   📊 Traffic Analysis: N=${northTraffic}, E=${eastTraffic}, S=${southTraffic}, W=${westTraffic}`, 'ai');
+                logMessage(`   ⏰ Optimal duration: ${phaseDuration}s (${currentConfig.minDuration}-${currentConfig.maxDuration}s range)`, 'ai');
+                
+                // Special logging for extreme cases
+                if (phaseDuration >= currentConfig.maxDuration) {
+                    logMessage(`   🚨 Maximum duration reached - Heavy congestion detected!`, 'warning');
+                } else if (maxTraffic > currentConfig.maxQueue * 0.8) {
+                    logMessage(`   ⚠️ High traffic density - AI extending green phase`, 'warning');
+                }
+            } else {
+                logMessage(`🧠 AI Decision ${stepCount + 1}: Continue current phase (${phaseDuration}s)`, 'ai');
+            }
+            
+            // Calculate performance score
+            const totalWaiting = trafficQueues.reduce((a, b) => a + b, 0);
+            const difficultyMultiplier = {easy: 1.0, medium: 1.5, hard: 2.0}[selectedDifficulty];
+            const stepScore = -totalWaiting * 2.5 * difficultyMultiplier;
+            totalScore += stepScore;
+            
+            // Log traffic status
+            if (totalWaiting > currentConfig.maxQueue * 0.8) {
+                logMessage(`🚨 Traffic Alert: ${totalWaiting} vehicles queued - AI optimizing...`, 'traffic');
+            }
+        }
+            }
+        }
+        
+        function updateTrafficDisplay() {
+            if (!currentConfig) return;
+            
+            const laneIds = ['n1', 'n2', 'n3', 'e1', 'e2', 'e3', 's1', 's2', 's3', 'w1', 'w2', 'w3'];
+            
+            laneIds.forEach((lane, index) => {
+                const element = document.getElementById(lane + '-count');
+                if (element) {
+                    element.textContent = trafficQueues[index];
+                    
+                    // Color-code lanes based on congestion
+                    const parent = element.parentElement.parentElement;
+                    const queueRatio = trafficQueues[index] / currentConfig.maxQueue;
+                    
+                    parent.classList.remove('lane-light', 'lane-medium', 'lane-heavy');
+                    if (queueRatio > 0.7) {
+                        parent.classList.add('lane-heavy');
+                    } else if (queueRatio > 0.4) {
+                        parent.classList.add('lane-medium');
+                    } else {
+                        parent.classList.add('lane-light');
+                    }
+                }
+            });
+            
+            // Update traffic lights for Indian 4-way system
+            const remainingTime = phaseDuration - phaseTimer;
+            const northLight = document.getElementById('north-light');
+            const eastLight = document.getElementById('east-light');
+            const southLight = document.getElementById('south-light');
+            const westLight = document.getElementById('west-light');
+            const timingInfo = document.getElementById('timing-info');
+            
+            if (northLight && eastLight && southLight && westLight && timingInfo) {
+                // Reset all lights to red
+                [northLight, eastLight, southLight, westLight].forEach(light => {
+                    light.className = 'red';
+                });
+                
+                // Set current direction to green
+                const lights = [northLight, eastLight, southLight, westLight];
+                const directions = ['NORTH', 'EAST', 'SOUTH', 'WEST'];
+                
+                lights[currentPhase].className = 'green';
+                
+                northLight.textContent = currentPhase === 0 ? '🟢 NORTH' : '🔴 NORTH';
+                eastLight.textContent = currentPhase === 1 ? '🟢 EAST' : '🔴 EAST';
+                southLight.textContent = currentPhase === 2 ? '🟢 SOUTH' : '🔴 SOUTH';
+                westLight.textContent = currentPhase === 3 ? '🟢 WEST' : '🔴 WEST';
+                
+                timingInfo.textContent = `⏱️ ${remainingTime}s remaining (${phaseDuration}s total)`;
+            }
+        }
+        
+        function updateStats() {
+            if (!currentConfig) return;
+            
+            const totalWaiting = trafficQueues.reduce((a, b) => a + b, 0);
+            
+            // Performance assessment based on difficulty
+            let performance, performanceClass;
+            const queueRatio = totalWaiting / (currentConfig.maxQueue * 12);
+            
+            if (queueRatio < 0.2) {
+                performance = 'Excellent';
+                performanceClass = 'performance-excellent';
+            } else if (queueRatio < 0.4) {
+                performance = 'Good';
+                performanceClass = 'performance-good';
+            } else if (queueRatio < 0.6) {
+                performance = 'Fair';
+                performanceClass = 'performance-fair';
+            } else if (queueRatio < 0.8) {
+                performance = 'Poor';
+                performanceClass = 'performance-poor';
+            } else {
+                performance = 'Critical';
+                performanceClass = 'performance-critical';
+            }
+            
+            const elements = {
+                'step-count': stepCount,
+                'total-queue': totalWaiting,
+                'ai-score': totalScore.toFixed(1),
+                'max-queue': maxQueue,
+                'performance': performance,
+                'phase-duration': `${phaseDuration}s`
+            };
+            
+            for (const [id, value] of Object.entries(elements)) {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.textContent = value;
+                    if (id === 'performance') {
+                        element.className = `stat-value ${performanceClass}`;
+                    }
+                }
+            }
+        }
+        
+        function updateDisplay() {
+            updateTrafficDisplay();
+            updateStats();
+        }
+        
+        // Initialize on page load
+        window.addEventListener('load', function() {
+            try {
+                logMessage('✅ Advanced AI Traffic Control System Loaded', 'success');
+                logMessage('🎯 Select difficulty level to begin challenge', 'system');
+                logMessage('🤖 Multi-level AI ready for traffic optimization!', 'ai');
+                
+                updateStatus('🎯 Select Difficulty Level to Begin Advanced Demo');
+                updateDisplay();
+                
+                // Disable start button until difficulty is selected
+                document.getElementById('startBtn').disabled = true;
+                
+            } catch (error) {
+                console.error('Initialization error:', error);
+                logMessage(`❌ Initialization Error: ${error.message}`, 'error');
+            }
+        });
+        
+        // Error handling
+        window.addEventListener('error', function(event) {
+            console.error('JavaScript Error:', event.error);
+            logMessage(`❌ System Error: ${event.error.message}`, 'error');
+        });
+    </script>
+</body>
+</html>

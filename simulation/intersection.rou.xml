@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- SUMO Route file for intersection traffic flows -->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    
+    <!-- Vehicle Types -->
+    <vType id="standard_car" accel="2.6" decel="4.5" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="14" guiShape="passenger" color="1,1,0"/>
+    <vType id="bus" accel="1.2" decel="4.0" sigma="0.5" length="12.0" minGap="3.0" maxSpeed="12" guiShape="bus" color="0,1,0"/>
+    <vType id="truck" accel="1.8" decel="4.0" sigma="0.5" length="8.0" minGap="3.0" maxSpeed="13" guiShape="truck" color="0,0,1"/>
+
+    <!-- Routes from North -->
+    <route id="north_to_south" edges="north_to_center center_to_south"/>
+    <route id="north_to_east" edges="north_to_center center_to_east"/>
+    <route id="north_to_west" edges="north_to_center center_to_west"/>
+
+    <!-- Routes from East -->
+    <route id="east_to_west" edges="east_to_center center_to_west"/>
+    <route id="east_to_north" edges="east_to_center center_to_north"/>
+    <route id="east_to_south" edges="east_to_center center_to_south"/>
+
+    <!-- Routes from South -->
+    <route id="south_to_north" edges="south_to_center center_to_north"/>
+    <route id="south_to_west" edges="south_to_center center_to_west"/>
+    <route id="south_to_east" edges="south_to_center center_to_east"/>
+
+    <!-- Routes from West -->
+    <route id="west_to_east" edges="west_to_center center_to_east"/>
+    <route id="west_to_south" edges="west_to_center center_to_south"/>
+    <route id="west_to_north" edges="west_to_center center_to_north"/>
+
+    <!-- Traffic flows for 3600 seconds simulation -->
+    <!-- North to other directions -->
+    <flow id="flow_north_south" route="north_to_south" begin="0" end="3600" vehsPerHour="300" type="standard_car"/>
+    <flow id="flow_north_east" route="north_to_east" begin="0" end="3600" vehsPerHour="200" type="standard_car"/>
+    <flow id="flow_north_west" route="north_to_west" begin="0" end="3600" vehsPerHour="150" type="standard_car"/>
+    
+    <!-- East to other directions -->
+    <flow id="flow_east_west" route="east_to_west" begin="0" end="3600" vehsPerHour="320" type="standard_car"/>
+    <flow id="flow_east_north" route="east_to_north" begin="0" end="3600" vehsPerHour="180" type="standard_car"/>
+    <flow id="flow_east_south" route="east_to_south" begin="0" end="3600" vehsPerHour="220" type="standard_car"/>
+    
+    <!-- South to other directions -->
+    <flow id="flow_south_north" route="south_to_north" begin="0" end="3600" vehsPerHour="280" type="standard_car"/>
+    <flow id="flow_south_west" route="south_to_west" begin="0" end="3600" vehsPerHour="170" type="standard_car"/>
+    <flow id="flow_south_east" route="south_to_east" begin="0" end="3600" vehsPerHour="190" type="standard_car"/>
+    
+    <!-- West to other directions -->
+    <flow id="flow_west_east" route="west_to_east" begin="0" end="3600" vehsPerHour="310" type="standard_car"/>
+    <flow id="flow_west_south" route="west_to_south" begin="0" end="3600" vehsPerHour="160" type="standard_car"/>
+    <flow id="flow_west_north" route="west_to_north" begin="0" end="3600" vehsPerHour="210" type="standard_car"/>
+    
+    <!-- Bus flows (lower frequency) -->
+    <flow id="bus_north_south" route="north_to_south" begin="0" end="3600" vehsPerHour="20" type="bus"/>
+    <flow id="bus_east_west" route="east_to_west" begin="0" end="3600" vehsPerHour="25" type="bus"/>
+    <flow id="bus_south_north" route="south_to_north" begin="0" end="3600" vehsPerHour="18" type="bus"/>
+    <flow id="bus_west_east" route="west_to_east" begin="0" end="3600" vehsPerHour="22" type="bus"/>
+    
+    <!-- Truck flows (lowest frequency) -->
+    <flow id="truck_north_south" route="north_to_south" begin="0" end="3600" vehsPerHour="15" type="truck"/>
+    <flow id="truck_east_west" route="east_to_west" begin="0" end="3600" vehsPerHour="12" type="truck"/>
+    <flow id="truck_south_north" route="south_to_north" begin="0" end="3600" vehsPerHour="10" type="truck"/>
+    <flow id="truck_west_east" route="west_to_east" begin="0" end="3600" vehsPerHour="14" type="truck"/>
+    
+    <!-- Random departure time variations -->
+    <flow id="random_north_east" route="north_to_east" begin="300" end="3300" vehsPerHour="50" type="standard_car"/>
+    <flow id="random_east_south" route="east_to_south" begin="600" end="3000" vehsPerHour="60" type="standard_car"/>
+    <flow id="random_south_west" route="south_to_west" begin="900" end="2700" vehsPerHour="45" type="standard_car"/>
+    <flow id="random_west_north" route="west_to_north" begin="1200" end="2400" vehsPerHour="55" type="standard_car"/>
+    
+</routes>

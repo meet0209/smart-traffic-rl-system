@@ -1,0 +1,21 @@
+============================================================
+SMART TRAFFIC SIGNAL CONTROL - PERFORMANCE REPORT
+============================================================
+
+TRAINING STATISTICS:
+------------------------------
+Total Episodes: 50
+Mean Reward: -1199.476
+Std Reward: 255.921
+Min Reward: -1779.856
+Max Reward: -678.842
+Median Reward: -1162.758
+
+AGENT PERFORMANCE:
+------------------------------
+Final Exploration Rate: 0.7783
+
+TRAFFIC PERFORMANCE:
+------------------------------
+
+============================================================

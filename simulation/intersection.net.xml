@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- SUMO Network file for a four-way intersection -->
+<net version="1.16" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="-200.00,-200.00,200.00,200.00" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
+
+    <!-- Edge types -->
+    <type id="highway.primary" priority="12" numLanes="3" speed="13.89" disallow="tram rail_urban rail rail_electric rail_fast ship"/>
+
+    <!-- Nodes (junctions) -->
+    <junction id="center" type="traffic_light" x="0.00" y="0.00" incLanes="north_to_center_0 north_to_center_1 north_to_center_2 east_to_center_0 east_to_center_1 east_to_center_2 south_to_center_0 south_to_center_1 south_to_center_2 west_to_center_0 west_to_center_1 west_to_center_2" intLanes=":center_0_0 :center_1_0 :center_2_0 :center_3_0 :center_4_0 :center_5_0 :center_6_0 :center_7_0 :center_8_0 :center_9_0 :center_10_0 :center_11_0" shape="-4.80,7.20 4.80,7.20 5.27,4.93 6.00,4.00 7.20,3.47 8.93,3.20 11.20,3.20 11.20,-3.20 8.93,-3.20 7.20,-3.47 6.00,-4.00 5.27,-4.93 4.80,-7.20 -4.80,-7.20 -5.27,-4.93 -6.00,-4.00 -7.20,-3.47 -8.93,-3.20 -11.20,-3.20 -11.20,3.20 -8.93,3.20 -7.20,3.47 -6.00,4.00 -5.27,4.93">
+        <request index="0"  response="000000000000" foes="000100010000" cont="0"/>
+        <request index="1"  response="000000000000" foes="111100110000" cont="0"/>
+        <request index="2"  response="000011000000" foes="110011110000" cont="0"/>
+        <request index="3"  response="000010000000" foes="100010000000" cont="0"/>
+        <request index="4"  response="000110000111" foes="100110000111" cont="0"/>
+        <request index="5"  response="011110000110" foes="011110000110" cont="0"/>
+        <request index="6"  response="000000000000" foes="010000000100" cont="0"/>
+        <request index="7"  response="000000000000" foes="110000111100" cont="0"/>
+        <request index="8"  response="000000000011" foes="110000110011" cont="0"/>
+        <request index="9"  response="000000000010" foes="000000100010" cont="0"/>
+        <request index="10" response="000001000110" foes="000001100110" cont="0"/>
+        <request index="11" response="000001011110" foes="000001011110" cont="0"/>
+    </junction>
+    
+    <junction id="north" type="priority" x="0.00" y="200.00" incLanes="center_to_north_0 center_to_north_1 center_to_north_2" intLanes=":north_0_0" shape="0.00,200.00 -4.80,200.00 0.00,200.00"/>
+    <junction id="east" type="priority" x="200.00" y="0.00" incLanes="center_to_east_0 center_to_east_1 center_to_east_2" intLanes=":east_0_0" shape="200.00,0.00 200.00,-3.20 200.00,0.00"/>
+    <junction id="south" type="priority" x="0.00" y="-200.00" incLanes="center_to_south_0 center_to_south_1 center_to_south_2" intLanes=":south_0_0" shape="0.00,-200.00 4.80,-200.00 0.00,-200.00"/>
+    <junction id="west" type="priority" x="-200.00" y="0.00" incLanes="center_to_west_0 center_to_west_1 center_to_west_2" intLanes=":west_0_0" shape="-200.00,0.00 -200.00,3.20 -200.00,0.00"/>
+
+    <!-- Edges -->
+    <!-- North approach -->
+    <edge id="north_to_center" from="north" to="center" priority="12" type="highway.primary">
+        <lane id="north_to_center_0" index="0" speed="13.89" length="192.80" shape="-4.00,200.00 -4.00,7.20"/>
+        <lane id="north_to_center_1" index="1" speed="13.89" length="192.80" shape="-0.80,200.00 -0.80,7.20"/>
+        <lane id="north_to_center_2" index="2" speed="13.89" length="192.80" shape="2.40,200.00 2.40,7.20"/>
+    </edge>
+    <edge id="center_to_north" from="center" to="north" priority="12" type="highway.primary">
+        <lane id="center_to_north_0" index="0" speed="13.89" length="192.80" shape="4.00,7.20 4.00,200.00"/>
+        <lane id="center_to_north_1" index="1" speed="13.89" length="192.80" shape="0.80,7.20 0.80,200.00"/>
+        <lane id="center_to_north_2" index="2" speed="13.89" length="192.80" shape="-2.40,7.20 -2.40,200.00"/>
+    </edge>
+
+    <!-- East approach -->
+    <edge id="east_to_center" from="east" to="center" priority="12" type="highway.primary">
+        <lane id="east_to_center_0" index="0" speed="13.89" length="188.80" shape="200.00,4.00 11.20,4.00"/>
+        <lane id="east_to_center_1" index="1" speed="13.89" length="188.80" shape="200.00,0.80 11.20,0.80"/>
+        <lane id="east_to_center_2" index="2" speed="13.89" length="188.80" shape="200.00,-2.40 11.20,-2.40"/>
+    </edge>
+    <edge id="center_to_east" from="center" to="east" priority="12" type="highway.primary">
+        <lane id="center_to_east_0" index="0" speed="13.89" length="188.80" shape="11.20,-4.00 200.00,-4.00"/>
+        <lane id="center_to_east_1" index="1" speed="13.89" length="188.80" shape="11.20,-0.80 200.00,-0.80"/>
+        <lane id="center_to_east_2" index="2" speed="13.89" length="188.80" shape="11.20,2.40 200.00,2.40"/>
+    </edge>
+
+    <!-- South approach -->
+    <edge id="south_to_center" from="south" to="center" priority="12" type="highway.primary">
+        <lane id="south_to_center_0" index="0" speed="13.89" length="192.80" shape="4.00,-200.00 4.00,-7.20"/>
+        <lane id="south_to_center_1" index="1" speed="13.89" length="192.80" shape="0.80,-200.00 0.80,-7.20"/>
+        <lane id="south_to_center_2" index="2" speed="13.89" length="192.80" shape="-2.40,-200.00 -2.40,-7.20"/>
+    </edge>
+    <edge id="center_to_south" from="center" to="south" priority="12" type="highway.primary">
+        <lane id="center_to_south_0" index="0" speed="13.89" length="192.80" shape="-4.00,-7.20 -4.00,-200.00"/>
+        <lane id="center_to_south_1" index="1" speed="13.89" length="192.80" shape="-0.80,-7.20 -0.80,-200.00"/>
+        <lane id="center_to_south_2" index="2" speed="13.89" length="192.80" shape="2.40,-7.20 2.40,-200.00"/>
+    </edge>
+
+    <!-- West approach -->
+    <edge id="west_to_center" from="west" to="center" priority="12" type="highway.primary">
+        <lane id="west_to_center_0" index="0" speed="13.89" length="188.80" shape="-200.00,-4.00 -11.20,-4.00"/>
+        <lane id="west_to_center_1" index="1" speed="13.89" length="188.80" shape="-200.00,-0.80 -11.20,-0.80"/>
+        <lane id="west_to_center_2" index="2" speed="13.89" length="188.80" shape="-200.00,2.40 -11.20,2.40"/>
+    </edge>
+    <edge id="center_to_west" from="center" to="west" priority="12" type="highway.primary">
+        <lane id="center_to_west_0" index="0" speed="13.89" length="188.80" shape="-11.20,4.00 -200.00,4.00"/>
+        <lane id="center_to_west_1" index="1" speed="13.89" length="188.80" shape="-11.20,0.80 -200.00,0.80"/>
+        <lane id="center_to_west_2" index="2" speed="13.89" length="188.80" shape="-11.20,-2.40 -200.00,-2.40"/>
+    </edge>
+
+    <!-- Traffic Light Logic -->
+    <tlLogic id="center" type="static" programID="0" offset="0">
+        <phase duration="25" state="GGgrrrGGgrrr"/>
+        <phase duration="5"  state="yygrrryygrrr"/>
+        <phase duration="25" state="rrrGGgrrrGGg"/>
+        <phase duration="5"  state="rrryygrrryyg"/>
+    </tlLogic>
+
+    <!-- Internal lanes -->
+    <junction id=":center_0" type="internal" x="0.30" y="4.07" incLanes=":center_0_0 south_to_center_2" intLanes=":center_2_0 :center_7_0 :center_8_0 :center_9_0 :center_10_0 :center_11_0"/>
+    <junction id=":center_1" type="internal" x="-0.80" y="4.07" incLanes=":center_1_0 east_to_center_0 south_to_center_1 south_to_center_2" intLanes=":center_5_0 :center_6_0 :center_7_0 :center_8_0 :center_9_0 :center_10_0 :center_11_0"/>
+    <junction id=":center_2" type="internal" x="-4.00" y="0.80" incLanes=":center_2_0 east_to_center_0 east_to_center_1" intLanes=":center_0_0 :center_4_0 :center_5_0 :center_8_0 :center_9_0"/>
+    <junction id=":center_3" type="internal" x="4.07" y="-0.30" incLanes=":center_3_0 west_to_center_2" intLanes=":center_5_0 :center_10_0 :center_11_0 :center_0_0 :center_1_0 :center_2_0"/>
+    <junction id=":center_4" type="internal" x="4.07" y="0.80" incLanes=":center_4_0 north_to_center_0 west_to_center_1 west_to_center_2" intLanes=":center_2_0 :center_8_0 :center_9_0 :center_10_0 :center_11_0 :center_0_0 :center_1_0"/>
+    <junction id=":center_5" type="internal" x="0.80" y="4.00" incLanes=":center_5_0 north_to_center_0 north_to_center_1" intLanes=":center_1_0 :center_3_0 :center_6_0 :center_11_0 :center_0_0"/>
+    <junction id=":center_6" type="internal" x="-0.30" y="-4.07" incLanes=":center_6_0 north_to_center_2" intLanes=":center_8_0 :center_1_0 :center_2_0 :center_3_0 :center_4_0 :center_5_0"/>
+    <junction id=":center_7" type="internal" x="0.80" y="-4.07" incLanes=":center_7_0 north_to_center_1 north_to_center_2 west_to_center_0" intLanes=":center_0_0 :center_1_0 :center_11_0 :center_0_0 :center_1_0 :center_2_0 :center_3_0"/>
+    <junction id=":center_8" type="internal" x="4.00" y="-0.80" incLanes=":center_8_0 west_to_center_0 west_to_center_1" intLanes=":center_4_0 :center_6_0 :center_7_0 :center_2_0 :center_3_0"/>
+    <junction id=":center_9" type="internal" x="-4.07" y="0.30" incLanes=":center_9_0 east_to_center_2" intLanes=":center_2_0 :center_11_0 :center_0_0 :center_4_0 :center_5_0 :center_6_0"/>
+    <junction id=":center_10" type="internal" x="-4.07" y="-0.80" incLanes=":center_10_0 east_to_center_1 east_to_center_2 south_to_center_0" intLanes=":center_3_0 :center_4_0 :center_0_0 :center_5_0 :center_6_0 :center_7_0 :center_8_0"/>
+    <junction id=":center_11" type="internal" x="-0.80" y="-4.00" incLanes=":center_11_0 south_to_center_0 south_to_center_1" intLanes=":center_5_0 :center_7_0 :center_9_0 :center_0_0 :center_3_0"/>
+
+    <!-- Connections -->
+    <connection from="north_to_center" to="center_to_west" fromLane="0" toLane="0" via=":center_0_0" tl="center" linkIndex="0" dir="r" state="O"/>
+    <connection from="north_to_center" to="center_to_south" fromLane="1" toLane="1" via=":center_1_0" tl="center" linkIndex="1" dir="s" state="O"/>
+    <connection from="north_to_center" to="center_to_east" fromLane="2" toLane="2" via=":center_2_0" tl="center" linkIndex="2" dir="l" state="o"/>
+    
+    <connection from="east_to_center" to="center_to_north" fromLane="0" toLane="0" via=":center_3_0" tl="center" linkIndex="3" dir="r" state="r"/>
+    <connection from="east_to_center" to="center_to_west" fromLane="1" toLane="1" via=":center_4_0" tl="center" linkIndex="4" dir="s" state="r"/>
+    <connection from="east_to_center" to="center_to_south" fromLane="2" toLane="2" via=":center_5_0" tl="center" linkIndex="5" dir="l" state="r"/>
+    
+    <connection from="south_to_center" to="center_to_east" fromLane="0" toLane="0" via=":center_6_0" tl="center" linkIndex="6" dir="r" state="O"/>
+    <connection from="south_to_center" to="center_to_north" fromLane="1" toLane="1" via=":center_7_0" tl="center" linkIndex="7" dir="s" state="O"/>
+    <connection from="south_to_center" to="center_to_west" fromLane="2" toLane="2" via=":center_8_0" tl="center" linkIndex="8" dir="l" state="o"/>
+    
+    <connection from="west_to_center" to="center_to_south" fromLane="0" toLane="0" via=":center_9_0" tl="center" linkIndex="9" dir="r" state="r"/>
+    <connection from="west_to_center" to="center_to_east" fromLane="1" toLane="1" via=":center_10_0" tl="center" linkIndex="10" dir="s" state="r"/>
+    <connection from="west_to_center" to="center_to_north" fromLane="2" toLane="2" via=":center_11_0" tl="center" linkIndex="11" dir="l" state="r"/>
+
+</net>

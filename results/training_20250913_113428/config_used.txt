@@ -1,0 +1,32 @@
+Configuration used for this training run:
+==================================================
+
+ACTION_DIM: 2
+BATCH_SIZE: 32
+BUFFER_SIZE: 10000
+EPSILON_DECAY: 0.995
+EPSILON_END: 0.01
+EPSILON_START: 1.0
+GAMMA: 0.99
+HIDDEN_DIM_1: 128
+HIDDEN_DIM_2: 128
+LEARNING_RATE: 0.0005
+LOGS_PATH: C:\Users\Meet\.cursor\final project\smart_traffic_control\src\..\logs
+MAX_GREEN_DURATION: 60
+MAX_STEPS_PER_EPISODE: 100
+MIN_GREEN_DURATION: 10
+MODEL_SAVE_PATH: C:\Users\Meet\.cursor\final project\smart_traffic_control\src\..\models
+NUM_EPISODES: 50
+QUEUE_LENGTH_WEIGHT: -1.0
+RESULTS_PATH: C:\Users\Meet\.cursor\final project\smart_traffic_control\src\..\results
+SIMULATION_DURATION: 3600
+STATE_DIM: 12
+SUMO_CONFIG: C:\Users\Meet\.cursor\final project\smart_traffic_control\src\..\simulation\intersection.sumocfg
+SUMO_SEED: 42
+SUMO_STEP_LENGTH: 1
+TARGET_UPDATE_FREQ: 100
+THROUGHPUT_WEIGHT: 1.0
+USE_GUI: False
+WAITING_TIME_WEIGHT: -0.1
+YELLOW_DURATION: 5
+os: <module 'os' (frozen)>
